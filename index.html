@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smoothie Bot AI</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">SB</div>
+    <div>
+      <h1>SMOOTHIE BOT <span>AI</span></h1>
+      <p>Smart vision • Local laptop AI</p>
+    </div>
+    <div class="status" id="status"><i></i><span>Not connected</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel connection-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CAMERA CONNECTION</p>
+          <h2>Connect your ESP32-S3</h2>
+        </div>
+        <span class="step">01</span>
+      </div>
+      <label for="cameraIp">Camera IP address</label>
+      <div class="input-row">
+        <input id="cameraIp" type="text" placeholder="Example: 10.137.251.10" autocomplete="off">
+        <button id="connectBtn">Connect</button>
+      </div>
+      <p class="hint">Use the IP shown in Arduino Serial Monitor. Your laptop and ESP32 must be on the same Wi-Fi/hotspot.</p>
+      <div class="settings-row">
+        <label class="toggle-label" for="aiToggle">
+          <input id="aiToggle" type="checkbox" checked>
+          <span>Enable AI detection</span>
+        </label>
+        <span class="model-tag">YOLO11n</span>
+      </div>
+    </section>
+
+    <section class="panel camera-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE VISION</p>
+          <h2>Camera feed</h2>
+        </div>
+        <span class="live-label"><i></i> LIVE</span>
+      </div>
+      <div class="video-wrap">
+        <img id="videoFeed" alt="Smoothie Bot live camera feed">
+        <div class="video-placeholder" id="placeholder">
+          <div class="camera-icon">◉</div>
+          <strong>Camera not connected</strong>
+          <span>Enter your camera IP address above and press Connect.</span>
+        </div>
+        <div class="video-overlay">SMOOTHIE BOT • AI VISION</div>
+      </div>
+      <p class="hint" id="feedMessage">Waiting for camera connection.</p>
+    </section>
+
+    <section class="panel detections-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OBJECT RECOGNITION</p>
+          <h2>Detected objects</h2>
+        </div>
+        <span class="step">02</span>
+      </div>
+      <div class="detection-summary">
+        <div><strong id="objectCount">0</strong><span>Objects found</span></div>
+        <div><strong id="aiState">Ready</strong><span>AI status</span></div>
+      </div>
+      <div class="detection-list" id="detectionList">
+        <div class="empty-state">No objects detected yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>SMOOTHIE BOT AI</span>
+    <span>AI processing runs on this laptop.</span>
+  </footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>
